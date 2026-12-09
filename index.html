@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ねこ検疫所と要塞オフィス 〜トロイの木馬と引っこ抜かれるLANケーブル〜 | 高校情報I 体験型教材</title>
+  <meta name="description" content="高校情報I 第5章「情報セキュリティ」を5つの体験工程で直感マスター！CIA、マルウェア3分類とLANケーブル切断、ポリシー3階層とVLAN、アクセス制御パズル、ファイアウォールとDMZを体感！">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./lego-base.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./lego-suite.css">
+</head>
+<body>
+
+  <!-- 上部検疫ストライプバー -->
+  <div class="quarantine-stripe-bar" aria-hidden="true">
+    <span>☣️ NEKOSOFT QUARANTINE LAB // 情報セキュリティ防衛ラボ // 感染時は直ちにLANケーブルを抜くこと ☣️</span>
+  </div>
+
+  <div class="app-shell">
+    <!-- グローバルヘッダー -->
+    <header class="top-header">
+      <div class="brand-wrap">
+        <span class="brand-pill">🐾 情報I 第5章・体験ラボ</span>
+        <h1 class="brand-title">
+          <span class="u-chunk">ねこ検疫所と</span><span class="u-chunk">要塞オフィス</span>
+        </h1>
+      </div>
+
+      <div class="header-hud">
+        <div class="hud-stat">
+          <span class="hud-label">称号</span>
+          <span id="hud-security-level" class="hud-val">研修警備ねこ</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-label">スコア</span>
+          <span id="hud-score" class="hud-val mono">0</span>
+        </div>
+        <button type="button" id="btn-suite-mock" class="sound-toggle-btn">📋 共通テスト演習</button>
+        <button type="button" id="btn-suite-hub" class="sound-toggle-btn">🔥 特訓＆推し</button>
+        <button id="mute-btn" class="sound-toggle-btn" onclick="toggleMute()">
+          🔇 消音中
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         画面1: タイトル画面（スッキリ視覚重視）
+         ====================================================================== -->
+    <main id="screen-title" class="screen active">
+      <div class="title-panel">
+        <div class="title-ribbon">🚨 株式会社ネコソフト セキュリティ防衛指令 🚨</div>
+        <h2 class="hero-heading">
+          <span class="u-chunk">ねこ検疫所と</span><span class="u-chunk">要塞オフィス</span>
+        </h2>
+        <p class="hero-sub">〜トロイの木馬と引っこ抜かれるLANケーブル〜</p>
+
+        <!-- キャラクター紹介 -->
+        <div class="hero-cast-stage">
+          <div class="cast-card cat-card">
+            <div class="cast-badge">🔬 マルウェア検疫室長</div>
+            <img src="quarantine_cat.png" alt="検疫ねこミケ" class="cast-img" onerror="this.style.display='none'">
+            <div class="cast-name">検疫ねこ・ミケ博士</div>
+            <div class="cast-desc">「ハリセンと顕微鏡でCIAとマルウェア3種を見極めるニャ！」</div>
+          </div>
+
+          <div class="cast-center-emblem">
+            <div class="emblem-circle">🛡️⚡🔌</div>
+            <div class="emblem-tag">全5工程</div>
+          </div>
+
+          <div class="cast-card shiba-card">
+            <div class="cast-badge">🏰 要塞オフィス警備隊長</div>
+            <img src="fortress_shiba.png" alt="要塞警備シバ" class="cast-img" onerror="this.style.display='none'">
+            <div class="cast-name">要塞番犬・シバ隊長</div>
+            <div class="cast-desc">「感染PCのLANケーブルを光速で抜き、VLANとDMZで守るワン！」</div>
+          </div>
+        </div>
+
+        <!-- 5つの体験工程（アイコン＋短文タグのみ） -->
+        <div class="step-preview-grid">
+          <div class="preview-card">
+            <span class="p-num">STEP 1</span>
+            <span class="p-icon">🛡️</span>
+            <span class="p-title">CIAと攻撃撃退</span>
+            <span class="p-tag">機密・完全・可用</span>
+          </div>
+          <div class="preview-card">
+            <span class="p-num">STEP 2</span>
+            <span class="p-icon">🔌</span>
+            <span class="p-title">マルウェア＆切断</span>
+            <span class="p-tag">トロイ・ワーム・ウイルス</span>
+          </div>
+          <div class="preview-card">
+            <span class="p-num">STEP 3</span>
+            <span class="p-icon">🏛️</span>
+            <span class="p-title">ポリシー＆VLAN</span>
+            <span class="p-tag">3階層・仮想LAN隔離</span>
+          </div>
+          <div class="preview-card">
+            <span class="p-num">STEP 4</span>
+            <span class="p-icon">🗝️</span>
+            <span class="p-title">アクセス制御</span>
+            <span class="p-tag">人事・経理・営業パズル</span>
+          </div>
+          <div class="preview-card">
+            <span class="p-num">STEP 5</span>
+            <span class="p-icon">🧱</span>
+            <span class="p-title"><span class="u-chunk">FW＆</span><span class="u-chunk">DMZ要塞</span></span>
+            <span class="p-tag">公開サーバ隔離・限界</span>
+          </div>
+        </div>
+
+        <button class="start-mission-btn" onclick="startMission()">
+          <span>🦺 防衛ミッション開始！（全5工程） ➔</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- ======================================================================
+         画面2: メイン体験画面（スリム1行ガイド＆視覚バッジUI）
+         ====================================================================== -->
+    <main id="screen-main" class="screen">
+      <!-- 5工程タブ -->
+      <nav class="step-nav-bar" aria-label="工程ナビゲーション">
+        <button class="step-tab active" id="tab-step-1" onclick="jumpToStep(1)">
+          <span class="t-num">STEP 1</span>
+          <span class="t-name">🛡️ CIAの3要素</span>
+        </button>
+        <button class="step-tab locked" id="tab-step-2" onclick="jumpToStep(2)">
+          <span class="t-num">🔒 STEP 2</span>
+          <span class="t-name">🔌 マルウェア検疫</span>
+        </button>
+        <button class="step-tab locked" id="tab-step-3" onclick="jumpToStep(3)">
+          <span class="t-num">🔒 STEP 3</span>
+          <span class="t-name">🏛️ ポリシー＆VLAN</span>
+        </button>
+        <button class="step-tab locked" id="tab-step-4" onclick="jumpToStep(4)">
+          <span class="t-num">🔒 STEP 4</span>
+          <span class="t-name">🗝️ アクセス制御</span>
+        </button>
+        <button class="step-tab locked" id="tab-step-5" onclick="jumpToStep(5)">
+          <span class="t-num">🔒 STEP 5</span>
+          <span class="t-name">🧱 FW＆DMZ要塞</span>
+        </button>
+      </nav>
+
+      <!-- コンパクト1行ガイドバー（バナーと統合してスッキリ！） -->
+      <div class="guide-dialog-bar">
+        <div class="guide-avatar-wrap">
+          <img id="guide-img" src="quarantine_cat.png" alt="ナビキャラ" class="guide-avatar" onerror="this.style.display='none'">
+          <span id="guide-name" class="guide-name">🔬 ミケ博士</span>
+        </div>
+        <div class="guide-speech-box">
+          <div class="guide-top-row">
+            <span id="step-badge" class="step-badge">STEP 1 / 5</span>
+            <h2 id="step-title" class="step-title">情報セキュリティの3要素（CIA）</h2>
+            <span id="step-goal" class="step-goal">🎯 3つの事件の防衛要素を選ぼう</span>
+          </div>
+          <div id="guide-text" class="guide-text">
+            各事件で守るべき要素（機密性・完全性・可用性）をボタンで選んで撃退するニャ！
+          </div>
+        </div>
+      </div>
+
+      <!-- 動的インタラクティブラボ描画領域 -->
+      <section id="interactive-stage" class="interactive-stage"></section>
+
+      <!-- 要点タグ＆確認テスト起動バー -->
+      <div class="step-bottom-grid">
+        <div class="keypoint-box">
+          <div id="keypoint-title" class="keypoint-title">📌 鉄則まとめ</div>
+          <div id="keypoint-body" class="keypoint-body"></div>
+        </div>
+        <div class="action-box">
+          <div id="mission-status-msg" class="mission-status-msg">⚠️ 上の体験をクリアするとテストに進めます</div>
+          <button id="open-quiz-btn" class="quiz-trigger-btn" onclick="openStepQuiz()" disabled>
+            <span>📝 理解度チェック（1問）へ ➔</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ======================================================================
+         画面3: 最終検収完了（クリア＆あいことば画面）
+         ====================================================================== -->
+    <main id="screen-clear" class="screen">
+      <div class="clear-panel">
+        <div class="clear-badge">🎉 全5工程 完全防衛達成！ 🎉</div>
+        <h2 class="clear-title">株式会社ネコソフト 要塞化完了！</h2>
+
+        <div class="clear-stats-row">
+          <div class="c-stat-box">
+            <span class="c-label">最終防衛称号</span>
+            <span class="c-val gold">特級サイバー検疫総司令官</span>
+          </div>
+          <div class="c-stat-box">
+            <span class="c-label">総合スコア</span>
+            <span id="clear-score" class="c-val cyan">500 点</span>
+          </div>
+          <div class="c-stat-box">
+            <span class="c-label">ミス回数</span>
+            <span id="clear-miss" class="c-val">0 回</span>
+          </div>
+        </div>
+
+        <!-- Google Classroom 提出用あいことばボックス -->
+        <div class="secret-keyword-card">
+          <div class="sk-label">🔑 Google Classroom 提出用「あいことば」</div>
+          <div class="sk-row">
+            <div id="secret-keyword-text" class="sk-word">感染したらまず光速でLANケーブルを引っこ抜け</div>
+            <button id="copy-keyword-btn" class="sk-copy-btn" onclick="copyKeyword()">
+              📋 あいことばをコピー
+            </button>
+          </div>
+        </div>
+
+        <!-- 全5工程 スッキリ総括早見表 -->
+        <div class="summary-table-wrap">
+          <h3 class="summary-heading">📊 情報セキュリティ防衛・ひと目早見表</h3>
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>STEP</th>
+                <th>重要キーワード</th>
+                <th>ひとこと要点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. CIAと攻撃</strong></td>
+                <td><strong>機密性・完全性・可用性</strong></td>
+                <td>許可者のみ＝機密 ／ 改ざん防止＝完全 ／ いつでも使える＝可用</td>
+              </tr>
+              <tr>
+                <td><strong>2. マルウェア</strong></td>
+                <td><strong>トロイ・ワーム・ウイルス</strong></td>
+                <td>トロイ(増殖×) ／ ワーム(増殖○・単独) ／ ウイルス(増殖○・寄生) ／ <strong>感染時は即LAN切断！</strong></td>
+              </tr>
+              <tr>
+                <td><strong>3. 組織とVLAN</strong></td>
+                <td><strong>基本方針 ➔ 対策基準 ➔ 実施手順</strong></td>
+                <td>スイッチのポート単位で仮想LANを作る<strong>VLAN</strong>で感染拡大を封じ込める</td>
+              </tr>
+              <tr>
+                <td><strong>4. アクセス制御</strong></td>
+                <td><strong>読み書き ／ 読み出し ／ 不可</strong></td>
+                <td>他2部署に読み出し可＝営業部、営業に可＝経理部、自部署のみ＝人事部</td>
+              </tr>
+              <tr>
+                <td><strong>5. FWとDMZ</strong></td>
+                <td><strong>ファイアウォール・DMZ・VPN</strong></td>
+                <td>公開サーバは<strong>DMZ</strong>へ隔離。FWは<strong>通信内容の良否までは判断不可</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="clear-actions">
+          <button class="replay-step-btn" onclick="jumpToStep(1)">🔄 STEP 1</button>
+          <button class="replay-step-btn" onclick="jumpToStep(2)">🔄 STEP 2</button>
+          <button class="replay-step-btn" onclick="jumpToStep(3)">🔄 STEP 3</button>
+          <button class="replay-step-btn" onclick="jumpToStep(4)">🔄 STEP 4</button>
+          <button class="replay-step-btn" onclick="jumpToStep(5)">🔄 STEP 5</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ======================================================================
+         モーダル: 各工程の検収ミニテスト
+         ====================================================================== -->
+    <div id="quiz-modal" class="modal-backdrop hidden">
+      <div class="quiz-modal-card">
+        <div class="qm-header">
+          <span id="qm-badge" class="qm-badge">STEP 1 チェック</span>
+          <h3 id="qm-title" class="qm-title">理解度チェック</h3>
+        </div>
+        <div id="qm-question" class="qm-question"></div>
+        <div id="qm-choices" class="qm-choices"></div>
+        <div id="qm-feedback" class="qm-feedback hidden">
+          <div id="qm-result-title" class="qm-result-title"></div>
+          <div id="qm-explanation" class="qm-explanation"></div>
+          <button id="qm-next-btn" class="qm-next-btn" onclick="proceedNextStep()">
+            <span>次の工程へ進む ➔</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <p>BGM: 魔王魂</p>
+    </footer>
+  </div>
+
+  <script src="./lego-audio.js"></script>
+  <script src="./lego-ui.js"></script>
+  <script src="main.js"></script>
+  <script src="./lego-suite.js"></script>
+  <script src="./suite_exam.js"></script>
+</body>
+</html>
